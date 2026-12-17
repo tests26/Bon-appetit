@@ -1,3 +1,5 @@
+// Hook para manejar tareas asíncronas con estado de carga, éxito y error.
+
 import { useCallback, useEffect, useState } from "react";
 
 export function useAsync(task, dependencies = []) {

@@ -1,6 +1,8 @@
+// Importa los módulos necesarios de React y React Router.
 import { memo } from "react";
 import { Link } from "react-router-dom";
 
+// Componente que recibe una prop "meal" y renderiza una tarjeta de receta.
 function RecipeCard({ meal }) {
   return <article className="recipe-card">
     <Link to={`/receta/${meal.idMeal}`} className="recipe-image-link" aria-label={`Ver receta ${meal.strMeal}`}>

@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from "react-router-dom";
 
+//Muestra plantilla de la app, navegación y footer
 export default function Layout() {
   return <div className="app">
     <a className="skip-link" href="#main">Saltar contenido</a>

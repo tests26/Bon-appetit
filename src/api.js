@@ -1,11 +1,9 @@
+// API utilizada 
 const API_URL = "https://www.themealdb.com/api/json/v1/1";
 
-/**
- * Consulta TheMealDB y valida la colección esperada.
- * Los endpoints de recetas devuelven "meals"; categories.php devuelve "categories".
- */
+// Consulta la API y valida la colección esperada.
 async function getCollection(url, collectionKey, signal) {
-  const resp = await fetch(url, {
+  const resp = await fetch(url, { 
     signal,
     headers: { Accept: "application/json" }
   });
@@ -18,7 +16,7 @@ async function getCollection(url, collectionKey, signal) {
   try {
     payload = await resp.json();
   } catch {
-    throw new Error("El servicio devolvió una respuesta que no es JSON válido.");
+    throw new Error("El servicio devolvió una respuesta inválida.");
   }
 
   if (!payload || typeof payload !== "object" || !(collectionKey in payload)) {
@@ -37,6 +35,7 @@ async function getCollection(url, collectionKey, signal) {
   return collection;
 }
 
+// Se exportan las funciones para las diferentes consultas de la API.
 export const buscar = (term, signal) =>
   getCollection(
     `${API_URL}/search.php?s=${encodeURIComponent(term)}`,

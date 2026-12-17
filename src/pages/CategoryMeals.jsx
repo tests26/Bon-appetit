@@ -1,3 +1,5 @@
+// Página que muestra las recetas de una categoría específica.
+
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { PorCategoria } from "../api.js";

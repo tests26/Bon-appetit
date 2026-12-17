@@ -1,8 +1,10 @@
+//Importa los módulos necesarios.
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Categorias } from "../api.js";
 import Feedback from "../components/Feedback.jsx";
 
+//Página de categorías.
 export default function Categories() {
   const [categories, setCategories] = useState([]);
   const [status, setStatus] = useState("loading");
@@ -12,7 +14,7 @@ export default function Categories() {
   useEffect(() => {
     const controller = new AbortController();
 
-    async function loadCategories() {
+    async function cargarCategorias() {
       setStatus("loading");
       setError("");
 
@@ -28,7 +30,7 @@ export default function Categories() {
       }
     }
 
-    loadCategories();
+    cargarCategorias();
     return () => controller.abort();
   }, [reloadKey]);
 

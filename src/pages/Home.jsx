@@ -1,8 +1,10 @@
+// Importa los módulos y componentes necesarios.
 import { useEffect, useState } from "react";
 import { buscar } from "../api.js";
 import RecipeCard from "../components/RecipeCard.jsx";
 import Feedback from "../components/Feedback.jsx";
 
+// Página de inicio que permite buscar las recetas. 
 export default function Home() {
   const [term, setTerm] = useState("");
   

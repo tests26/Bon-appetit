@@ -1,3 +1,5 @@
+// Página que muestra los detalles de una receta.
+
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { getMealById } from "../api.js";

@@ -1,8 +1,11 @@
 # Descripción
 
-Proyecto frontend independiente del directorio de usuarios. Permite buscar recetas, explorar categorías y consultar ingredientes e instrucciones.
+Proyecto frontend que funciona como recetario digital, que permite buscar y consultar recetas, buscar por categorías y observar todos los detalles disponibles de las mismas.
 
-## Tecnologías
+## API externa
+TheMealDB: https://www.themealdb.com/api.php
+
+## Tecnologías utilizadas
 - React 18
 - Vite
 - React Router DOM
@@ -11,6 +14,7 @@ Proyecto frontend independiente del directorio de usuarios. Permite buscar recet
 
 ## Requisitos
 Node.js 18 o superior y npm.
+Requiere conexión a internet para los datos de las recetas
 
 ## Instalación
 ```bash
@@ -31,18 +35,13 @@ npm run preview
 - `/categoria/:category`: recetas de una categoría.
 - `/receta/:id`: detalle, ingredientes e instrucciones.
 
-## API externa
-TheMealDB: https://www.themealdb.com/api.php
-Se utilizan los endpoints de búsqueda, categorías, filtro por categoría y detalle de receta. El servicio público de demostración no requiere API key.
 
 ## Accesibilidad
-- Documento en español.
-- Enlace para saltar al contenido.
 - Navegación semántica y etiquetas de formulario.
 - Foco visible para teclado.
 - Textos alternativos en imágenes informativas.
-- Mensajes de carga y error anunciados mediante roles accesibles.
-- Respeta `prefers-reduced-motion`.
+- Mensajes de carga y error .
+
 
 ## Optimización
 - Imágenes con `loading="lazy"`.
@@ -51,12 +50,7 @@ Se utilizan los endpoints de búsqueda, categorías, filtro por categoría y det
 - `Promise`/async-await y manejo de errores.
 - `encodeURIComponent` para parámetros de búsqueda.
 - Renderizado de listas con claves estables.
-
-## Nota de funcionamiento
-Se requiere Internet para consultar TheMealDB y cargar las imágenes de recetas. Los datos pertenecen al servicio externo y pueden variar.
-
-## Corrección de carga inicial (diciembre de 2026)
-- La consulta genérica de la API ahora valida la colección esperada: `meals` para recetas y `categories` para categorías.
+- Se valida la colección: `meals` para recetas y `categories` para categorías.
 - La pantalla principal carga recetas de ejemplo (`chicken`) automáticamente al entrar.
 - La pantalla de categorías carga sus datos al abrirse.
 - Ambas vistas cancelan solicitudes pendientes al desmontarse o reiniciar la consulta.
