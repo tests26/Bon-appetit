@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { getCategories } from "../api.js";
+import { Categorias } from "../api.js";
 import Feedback from "../components/Feedback.jsx";
 
 export default function Categories() {
@@ -17,12 +17,12 @@ export default function Categories() {
       setError("");
 
       try {
-        const data = await getCategories(controller.signal);
+        const data = await Categorias(controller.signal);
         setCategories(data);
         setStatus("success");
       } catch (err) {
         if (err.name !== "AbortError") {
-          setError(err.message || "Ocurrió un error inesperado.");
+          setError(err.message || "Ocurrió un error.");
           setStatus("error");
         }
       }
@@ -38,16 +38,14 @@ export default function Categories() {
 
   return <>
     <section className="page-banner">
-      <p className="eyebrow">ENCUENTRA TU INSPIRACIÓN</p>
-      <h1>Explora por categoría</h1>
-      <p>Elige un tipo de comida y descubre recetas relacionadas.</p>
+      <h1>Categorías</h1>
     </section>
 
     <section className="section">
       <Feedback status={status} error={error} onRetry={retryLoad} />
 
       {status === "success" && categories.length === 0 && (
-        <p className="empty" role="status">No hay categorías disponibles en este momento.</p>
+        <p className="empty" role="status">No hay categorías disponibles.</p>
       )}
 
       {status === "success" && categories.length > 0 && (

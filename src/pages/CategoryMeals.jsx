@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { getMealsByCategory } from "../api.js";
+import { PorCategoria } from "../api.js";
 import RecipeCard from "../components/RecipeCard.jsx";
 import Feedback from "../components/Feedback.jsx";
 
@@ -13,7 +13,7 @@ export default function CategoryMeals() {
   useEffect(() => {
     const controller = new AbortController();
     setStatus("loading");
-    getMealsByCategory(category, controller.signal).then(data => {
+    PorCategoria(category, controller.signal).then(data => {
       setMeals(data); setStatus("success");
     }).catch(err => {
       if (err.name !== "AbortError") { setError(err.message); setStatus("error"); }

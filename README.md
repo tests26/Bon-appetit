@@ -1,4 +1,4 @@
-# VerdeMesa — Recetario digital con React
+# Descripción
 
 Proyecto frontend independiente del directorio de usuarios. Permite buscar recetas, explorar categorías y consultar ingredientes e instrucciones.
 

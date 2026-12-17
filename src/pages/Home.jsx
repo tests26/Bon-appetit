@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
-import { searchMeals } from "../api.js";
+import { buscar } from "../api.js";
 import RecipeCard from "../components/RecipeCard.jsx";
 import Feedback from "../components/Feedback.jsx";
 
 export default function Home() {
   const [term, setTerm] = useState("");
-  // "chicken" permite mostrar recetas desde la primera visita.
-  const [submitted, setSubmitted] = useState("chicken");
+  
+  const [submitted, setSubmitted] = useState("chicken"); // Permite mostrar recetas desde la primera visita.
   const [searchKey, setSearchKey] = useState(0);
   const [recipes, setRecipes] = useState([]);
   const [status, setStatus] = useState("loading");
@@ -20,12 +20,12 @@ export default function Home() {
       setError("");
 
       try {
-        const data = await searchMeals(submitted, controller.signal);
+        const data = await buscar(submitted, controller.signal);
         setRecipes(data);
         setStatus("success");
       } catch (err) {
         if (err.name !== "AbortError") {
-          setError(err.message || "Ocurrió un error inesperado.");
+          setError(err.message || "Ocurrió un error.");
           setStatus("error");
         }
       }
@@ -50,9 +50,9 @@ export default function Home() {
 
   return <>
     <section className="hero">
-      <p className="eyebrow">COCINA, DESCUBRE, DISFRUTA</p>
-      <h1>Una buena receta<br /><em>siempre reúne.</em></h1>
-      <p>Encuentra inspiración para tu próxima comida. Busca platillos y descubre nuevas ideas para cocinar.</p>
+      <p className="eyebrow">COCINA, PRUEBA, DISFRUTA</p>
+      <h1>Una buena receta para toda la familia.</h1>
+      <p>Encuentra nuevas ideas para tu próxima preparación.</p>
       <form className="search-form" onSubmit={handleSubmit}>
         <label className="sr-only" htmlFor="recipe-search">Buscar recetas por nombre o ingrediente</label>
         <input
@@ -71,8 +71,7 @@ export default function Home() {
     <section className="section" aria-labelledby="results-title">
       <div className="section-head">
         <div>
-          <p className="eyebrow">ELIGE TU PRÓXIMO PLATILLO</p>
-          <h2 id="results-title">Recetas para explorar</h2>
+          <h2 id="results-title">Recetas</h2>
         </div>
         {status === "success" && <span className="result-pill">{recipes.length} resultados</span>}
       </div>
@@ -81,7 +80,7 @@ export default function Home() {
 
       {status === "success" && recipes.length === 0 && (
         <p className="empty" role="status">
-          No encontramos recetas para “{submitted}”. Intenta con otra búsqueda.
+          No se encontraron recetas para “{submitted}”. Intenta con otra búsqueda.
         </p>
       )}
 

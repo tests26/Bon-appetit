@@ -17,13 +17,12 @@ export function useAsync(task, dependencies = []) {
       })
       .catch((err) => {
         if (err.name !== "AbortError") {
-          setError(err.message || "Ocurrió un error inesperado.");
+          setError(err.message || "Ocurrió un error.");
           setStatus("error");
         }
       });
 
     return controller;
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, dependencies);
 
   useEffect(() => {

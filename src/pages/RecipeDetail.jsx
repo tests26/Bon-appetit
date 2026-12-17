@@ -13,7 +13,7 @@ export default function RecipeDetail() {
     const controller = new AbortController();
     setStatus("loading");
     getMealById(id, controller.signal).then(items => {
-      if (!items.length) throw new Error("No encontramos esa receta.");
+      if (!items.length) throw new Error("No se encontró esa receta.");
       setMeal(items[0]); setStatus("success");
     }).catch(err => {
       if (err.name !== "AbortError") { setError(err.message); setStatus("error"); }
@@ -27,12 +27,12 @@ export default function RecipeDetail() {
   })).filter(item => item.name && item.name.trim()) : [];
 
   return <>
-    <div className="back-row"><Link to="/">← Volver a descubrir recetas</Link></div>
+    <div className="back-row"><Link to="/">← Recetas</Link></div>
     <Feedback status={status} error={error} onRetry={() => window.location.reload()} />
     {status === "success" && meal && <article className="detail">
       <div className="detail-top">
         <img className="detail-image" src={meal.strMealThumb} alt={`Platillo terminado: ${meal.strMeal}`} />
-        <div className="detail-summary"><p className="eyebrow">{meal.strArea || "RECETA"} · {meal.strCategory}</p><h1>{meal.strMeal}</h1><p>Prepara este platillo siguiendo los ingredientes y las instrucciones.</p>
+        <div className="detail-summary"><p className="eyebrow">{meal.strArea || "RECETA"} · {meal.strCategory}</p><h1>{meal.strMeal}</h1>
           {meal.strYoutube && <a className="btn video-btn" href={meal.strYoutube} target="_blank" rel="noreferrer">Ver video de preparación ↗</a>}
         </div>
       </div>
