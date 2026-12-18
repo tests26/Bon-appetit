@@ -8,7 +8,7 @@ export default function Layout() {
       <div className="header-inner">
         <NavLink to="/" className="brand" aria-label="Bon appetit, inicio">
           <span className="brand-icon" aria-hidden="true">✿</span>
-          <span>Bon appétit <br></br>Recetario digital</span>
+          <span>Bon appétit</span>
         </NavLink>
         <nav aria-label="Navegación principal">
           <NavLink to="/" end>Recetas</NavLink>

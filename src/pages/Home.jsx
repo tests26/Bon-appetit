@@ -52,8 +52,8 @@ export default function Home() {
 
   return <>
     <section className="hero">
-      <p className="eyebrow">COCINA, PRUEBA, DISFRUTA</p>
-      <h1>Una buena receta para toda la familia.</h1>
+      <p className="eyebrow"> RECETARIO DIGITAL </p>
+      <h1>Una receta para toda la familia.</h1>
       <p>Encuentra nuevas ideas para tu próxima preparación.</p>
       <form className="search-form" onSubmit={handleSubmit}>
         <label className="sr-only" htmlFor="recipe-search">Buscar recetas por nombre o ingrediente</label>
@@ -67,7 +67,7 @@ export default function Home() {
           Buscar recetas
         </button>
       </form>
-      <p className="search-hint">Sugerencia: prueba con “pasta”, “chicken” o “cake”.</p>
+      <p className="search-hint">Sugerencia: prueba con “pasta”, “chicken”, “cake”.</p>
     </section>
 
     <section className="section" aria-labelledby="results-title">
@@ -83,9 +83,9 @@ export default function Home() {
       {status === "success" && recipes.length === 0 && (
         <p className="empty" role="status">
           No se encontraron recetas para “{submitted}”. Intenta con otra búsqueda.
-        </p>
-      )}
-
+        </p>)
+      }    
+      
       {status === "success" && recipes.length > 0 && (
         <div className="recipe-grid">
           {recipes.map((meal) => <RecipeCard key={meal.idMeal} meal={meal} />)}
