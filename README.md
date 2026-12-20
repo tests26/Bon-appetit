@@ -29,6 +29,10 @@ npm run build
 npm run preview
 ```
 
+## Pruebas
+npm test 
+npm run check
+
 ## Vistas y rutas
 - `/`: buscador de recetas.
 - `/categorias`: categorías disponibles.
@@ -56,3 +60,13 @@ npm run preview
 - Ambas vistas cancelan solicitudes pendientes al desmontarse o reiniciar la consulta.
 - Los errores de red, respuestas HTTP no exitosas y estructuras JSON inesperadas se muestran en la interfaz.
 - El botón de reintento vuelve a ejecutar la solicitud sin recargar toda la página.
+
+
+## Enlaces
+
+- Videos demostrativos
+https://drive.google.com/drive/folders/1IyaYF4DvPm-8iKMwkRR2qff2-GIufjU_?usp=sharing
+
+- Despliegue
+https://bon-appetit-f5ba1.web.app/
+
